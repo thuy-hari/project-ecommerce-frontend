@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { apiClient } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { formatInr } from '../utils/currency';
 
 /**
  * Animated slide-over Cart Drawer + Instant UPI Payment Modal.
@@ -91,7 +92,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                   <div key={item.product.id} className="drawer-item">
                     <div>
                       <strong>{item.product.name}</strong>
-                      <div className="muted-sm">${item.product.price.toFixed(2)} each</div>
+                      <div className="muted-sm">{formatInr(item.product.price)} each</div>
                       <div className="d-flex align-items-center gap-2 mt-1">
                         <button
                           type="button"
@@ -126,7 +127,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
               <div className="drawer-footer">
                 <div className="total-row">
                   <span>Subtotal ({items.reduce((s, i) => s + i.quantity, 0)} items):</span>
-                  <strong>${totalAmount.toFixed(2)}</strong>
+                  <strong>{formatInr(totalAmount)}</strong>
                 </div>
                 <button
                   type="button"
@@ -173,7 +174,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
 
                 <div className="upi-amount-box">
                   <span>Payable Amount</span>
-                  <strong>${totalAmount.toFixed(2)}</strong>
+                  <strong>{formatInr(totalAmount)}</strong>
                 </div>
 
                 <div className="upi-apps">
@@ -207,7 +208,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                 >
                   <CheckCircle2 size={18} />
                   <span>
-                    {paying ? 'Processing UPI Payment...' : `Pay $${totalAmount.toFixed(2)} Now`}
+                    {paying ? 'Processing UPI Payment...' : `Pay ${formatInr(totalAmount)} Now`}
                   </span>
                 </button>
               </motion.div>

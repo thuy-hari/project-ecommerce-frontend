@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { apiClient } from '../api/client';
 import { useCart, type Product } from '../context/CartContext';
+import { formatInr } from '../utils/currency';
 
 interface ProductDetailPageProps {
   onOpenCart: () => void;
@@ -140,9 +141,9 @@ export function ProductDetailPage({ onOpenCart }: ProductDetailPageProps) {
 
           <div className="border-top border-bottom py-3 mb-3">
             <div className="d-flex align-items-baseline gap-2">
-              <span className="fs-2 fw-bold text-dark">${product.price.toFixed(2)}</span>
+              <span className="fs-2 fw-bold text-dark">{formatInr(product.price)}</span>
               <span className="text-muted text-decoration-line-through small">
-                ${(product.price * 1.12).toFixed(2)}
+                {formatInr(product.price * 1.12)}
               </span>
               <span className="badge bg-danger">Save 12%</span>
             </div>
@@ -157,7 +158,7 @@ export function ProductDetailPage({ onOpenCart }: ProductDetailPageProps) {
             <ul className="list-unstyled mb-0 small d-flex flex-column gap-1">
               <li className="d-flex align-items-center gap-2">
                 <Check size={14} color="#16a34a" />
-                <span><strong>UPI Instant Offer:</strong> Flat $25 cashback via GPay / PhonePe / Paytm</span>
+                <span><strong>UPI Instant Offer:</strong> Flat ₹2,000 cashback via GPay / PhonePe / Paytm</span>
               </li>
               <li className="d-flex align-items-center gap-2">
                 <Truck size={14} color="#2563eb" />

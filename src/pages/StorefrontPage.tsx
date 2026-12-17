@@ -4,51 +4,56 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiClient } from '../api/client';
 import { useCart, type Product } from '../context/CartContext';
+import { formatInrNumber } from '../utils/currency';
 
 const PROMO_BANNERS = [
   {
     id: 'sbi-iphone',
-    badge: 'SBI CARD EXCLUSIVE OFFER',
+    badge: 'SBI CARD EXCLUSIVE',
     title: 'Flat 10% Instant Discount on iPhone 16 Pro & Apple Gear',
-    subtitle: 'Use your SBI Credit or Debit Card at checkout for an instant 10% discount + Free Express Delivery.',
-    ctaLabel: 'Shop Apple iPhones',
+    subtitle: 'Use SBI Credit or Debit Cards at checkout for instant savings + Free Express Delivery.',
+    ctaLabel: 'Shop now',
     ctaCategory: 'ios-phones',
-    highlightValue: '10% OFF',
-    highlightLabel: 'With SBI Cards',
-    gradient: 'linear-gradient(120deg, #0f172a 0%, #1d4ed8 55%, #1e293b 100%)',
+    imageUrl: '/banners/banner-sbi-apple.jpg',
+    theme: 'dark' as const,
+    align: 'left' as const,
+    fallbackBg: 'linear-gradient(120deg, #0b162a 0%, #162b4d 60%, #1e293b 100%)',
   },
   {
     id: 'christmas-sale',
-    badge: 'CHRISTMAS MEGA ELECTRONICS SALE',
-    title: 'Up to 30% Off on 4K OLED TVs, Fridges & Washing Machines',
-    subtitle: 'Celebrate the season with festive markdowns on LG OLED evo, Samsung Bespoke, Sony BRAVIA & Bosch.',
-    ctaLabel: 'Explore Home Appliances',
-    ctaCategory: 'home-appliances',
-    highlightValue: '30% OFF',
-    highlightLabel: 'Christmas Deals',
-    gradient: 'linear-gradient(120deg, #7f1d1d 0%, #991b1b 50%, #14532d 100%)',
-  },
-  {
-    id: 'upi-kitchen',
-    badge: 'FESTIVE KITCHEN & HOME CARE',
-    title: 'Extra $25 Instant UPI Cashback on Mixers & Water Geysers',
-    subtitle: 'Grab top-rated Preethi, Prestige, Bosch mixers and AO Smith & Crompton 5-star geysers today.',
-    ctaLabel: 'Shop Kitchen & Geysers',
-    ctaCategory: 'kitchen-appliances',
-    highlightValue: '$25 BACK',
-    highlightLabel: 'On UPI Checkout',
-    gradient: 'linear-gradient(120deg, #131921 0%, #0f766e 55%, #1e293b 100%)',
-  },
-  {
-    id: 'laptop-fest',
-    badge: 'PRO WORKSTATION FEST',
-    title: 'MacBook Pro M4, Dell XPS & ThinkPad — Best Price Guarantee',
-    subtitle: 'Compare specs side by side, enjoy 1-year brand warranty, and pay seamlessly via Instant UPI.',
-    ctaLabel: 'Shop Laptops',
+    badge: 'CHRISTMAS SPECIAL',
+    title: 'Up to 50% off Laptops, Audio & Holiday Gift Deals',
+    subtitle: 'Festive markdowns on MacBook Pro M4, OLED Ultrabooks, Headphones & Smartwatches.',
+    ctaLabel: 'Shop Christmas deals',
     ctaCategory: 'laptops',
-    highlightValue: '130+',
-    highlightLabel: 'Live Models',
-    gradient: 'linear-gradient(120deg, #131921 0%, #4338ca 55%, #1e293b 100%)',
+    imageUrl: '/banners/banner-christmas.jpg',
+    theme: 'dark' as const,
+    align: 'left' as const,
+    fallbackBg: 'linear-gradient(120deg, #063729 0%, #0a4a38 60%, #14532d 100%)',
+  },
+  {
+    id: 'tv-peach',
+    badge: 'SMART TVS & PROJECTORS',
+    title: 'Upgrade Your Viewing Experience — Up to 65% off',
+    subtitle: 'LG OLED evo, Samsung Mini LED 4K TVs & Portable Smart Projectors.',
+    ctaLabel: 'Shop now',
+    ctaCategory: 'televisions',
+    imageUrl: '/banners/banner-tv-peach.jpg',
+    theme: 'light' as const,
+    align: 'right' as const,
+    fallbackBg: 'linear-gradient(120deg, #f8d8c0 0%, #fde6d4 60%, #f5cbb0 100%)',
+  },
+  {
+    id: 'qled-dark',
+    badge: 'EKART SPECIALS',
+    title: 'Experience Hi-QLED Color — Vibrant Shades, True-to-Life.',
+    subtitle: 'Extra ₹2,000 Instant UPI Cashback on 4K QLED TVs, Refrigerators, Washers & Mixers.',
+    ctaLabel: 'Shop now',
+    ctaCategory: 'home-appliances',
+    imageUrl: '/banners/banner-qled-dark.jpg',
+    theme: 'dark' as const,
+    align: 'left' as const,
+    fallbackBg: 'linear-gradient(120deg, #111418 0%, #1b222c 60%, #0f172a 100%)',
   },
 ];
 
@@ -181,11 +186,13 @@ export function StorefrontPage({
 
   return (
     <div className="amz-page">
-      {/* 5-Second Auto-Rotating Promotional Deal Carousel */}
+      {/* 5-Second Auto-Rotating Visual Deal Carousel */}
       {!selectedCategory && !searchQuery && (
         <section
-          className="amz-hero-banner"
-          style={{ background: activeBanner.gradient, transition: 'background 0.6s ease' }}
+          className={`amz-hero-banner theme-${activeBanner.theme}`}
+          style={{
+            backgroundImage: `url(${activeBanner.imageUrl}), ${activeBanner.fallbackBg}`,
+          }}
         >
           <div className="amz-hero-inner">
             <button
@@ -207,9 +214,12 @@ export function StorefrontPage({
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -24 }}
                   transition={{ duration: 0.35 }}
-                  className="amz-carousel-slide"
+                  className={`amz-carousel-slide align-${activeBanner.align}`}
                 >
-                  <div>
+                  <div className="amz-hero-mobile-media">
+                    <img src={activeBanner.imageUrl} alt={activeBanner.title} />
+                  </div>
+                  <div className="amz-hero-copy">
                     <span className="amz-hero-kicker">{activeBanner.badge}</span>
                     <h1>{activeBanner.title}</h1>
                     <p>{activeBanner.subtitle}</p>
@@ -235,16 +245,6 @@ export function StorefrontPage({
                       >
                         Fridges &amp; Washers
                       </button>
-                    </div>
-                  </div>
-                  <div className="amz-hero-highlights">
-                    <div className="amz-highlight-card">
-                      <strong>{activeBanner.highlightValue}</strong>
-                      <span>{activeBanner.highlightLabel}</span>
-                    </div>
-                    <div className="amz-highlight-card">
-                      <strong>10</strong>
-                      <span>Electronics Categories</span>
                     </div>
                   </div>
                 </motion.div>
@@ -325,10 +325,10 @@ export function StorefrontPage({
             <h4>Price</h4>
             {[
               { label: 'Any Price', val: '' },
-              { label: 'Under $500', val: '0-500' },
-              { label: '$500 to $1,000', val: '500-1000' },
-              { label: '$1,000 to $1,500', val: '1000-1500' },
-              { label: '$1,500 & Above', val: '1500+' },
+              { label: 'Under ₹42,500', val: '0-500' },
+              { label: '₹42,500 to ₹85,000', val: '500-1000' },
+              { label: '₹85,000 to ₹1,27,500', val: '1000-1500' },
+              { label: '₹1,27,500 & Above', val: '1500+' },
             ].map((p) => (
               <button
                 key={p.val || 'any'}
@@ -434,11 +434,8 @@ export function StorefrontPage({
 
                   <div className="amz-card-footer">
                     <div className="amz-price">
-                      <span className="amz-currency">$</span>
-                      <span className="amz-whole">{Math.floor(product.price)}</span>
-                      <span className="amz-cents">
-                        {(product.price % 1).toFixed(2).substring(1)}
-                      </span>
+                      <span className="amz-currency">₹</span>
+                      <span className="amz-whole">{formatInrNumber(product.price)}</span>
                     </div>
                     <motion.button
                       type="button"

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { apiClient } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { formatInr } from '../utils/currency';
 
 interface OrderItem {
   id: string;
@@ -86,7 +87,7 @@ export function OrdersPage() {
                     {order.paymentMethod || 'UPI'} &bull; {order.paymentStatus || 'PAID'}
                   </span>
                   <span className="badge">{order.status}</span>
-                  <strong className="order-total">${order.totalAmount.toFixed(2)}</strong>
+                  <strong className="order-total">{formatInr(order.totalAmount)}</strong>
                   {order.status !== 'CANCELLED' && (
                     <button
                       type="button"
@@ -106,8 +107,8 @@ export function OrdersPage() {
               <ul>
                 {order.items.map((item) => (
                   <li key={item.id}>
-                    {item.productName} ({item.categorySlug}) &times; {item.quantity} @ $
-                    {item.unitPrice.toFixed(2)}
+                    {item.productName} ({item.categorySlug}) &times; {item.quantity} @{' '}
+                    {formatInr(item.unitPrice)}
                   </li>
                 ))}
               </ul>

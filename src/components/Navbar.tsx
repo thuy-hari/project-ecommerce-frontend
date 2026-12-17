@@ -47,7 +47,6 @@ export function Navbar({
       <div className="amz-topbar">
         <Link to="/" className="amz-logo" onClick={() => onCategoryChange('')}>
           <span className="amz-logo-main">EKart</span>
-          <span className="amz-logo-sub">.electronics</span>
         </Link>
 
         <div className="amz-deliver">
