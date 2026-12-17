@@ -167,8 +167,67 @@ body { margin: 0; }
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+}
+
+.amz-carousel-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.amz-carousel-slide {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
   gap: 1.5rem;
+}
+
+.amz-carousel-arrow {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.amz-carousel-arrow:hover {
+  background: #febd69;
+  color: #131921;
+}
+
+.amz-hero-cta-primary {
+  background: #febd69;
+  color: #131921;
+  border-color: #febd69;
+}
+
+.amz-carousel-dots {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.amz-carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s ease;
+}
+
+.amz-carousel-dot.active {
+  width: 26px;
+  background: #febd69;
 }
 
 .amz-hero-kicker {

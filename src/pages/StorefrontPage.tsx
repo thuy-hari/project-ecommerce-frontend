@@ -1,9 +1,56 @@
-import { Star } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiClient } from '../api/client';
 import { useCart, type Product } from '../context/CartContext';
+
+const PROMO_BANNERS = [
+  {
+    id: 'sbi-iphone',
+    badge: 'SBI CARD EXCLUSIVE OFFER',
+    title: 'Flat 10% Instant Discount on iPhone 16 Pro & Apple Gear',
+    subtitle: 'Use your SBI Credit or Debit Card at checkout for an instant 10% discount + Free Express Delivery.',
+    ctaLabel: 'Shop Apple iPhones',
+    ctaCategory: 'ios-phones',
+    highlightValue: '10% OFF',
+    highlightLabel: 'With SBI Cards',
+    gradient: 'linear-gradient(120deg, #0f172a 0%, #1d4ed8 55%, #1e293b 100%)',
+  },
+  {
+    id: 'christmas-sale',
+    badge: 'CHRISTMAS MEGA ELECTRONICS SALE',
+    title: 'Up to 30% Off on 4K OLED TVs, Fridges & Washing Machines',
+    subtitle: 'Celebrate the season with festive markdowns on LG OLED evo, Samsung Bespoke, Sony BRAVIA & Bosch.',
+    ctaLabel: 'Explore Home Appliances',
+    ctaCategory: 'home-appliances',
+    highlightValue: '30% OFF',
+    highlightLabel: 'Christmas Deals',
+    gradient: 'linear-gradient(120deg, #7f1d1d 0%, #991b1b 50%, #14532d 100%)',
+  },
+  {
+    id: 'upi-kitchen',
+    badge: 'FESTIVE KITCHEN & HOME CARE',
+    title: 'Extra $25 Instant UPI Cashback on Mixers & Water Geysers',
+    subtitle: 'Grab top-rated Preethi, Prestige, Bosch mixers and AO Smith & Crompton 5-star geysers today.',
+    ctaLabel: 'Shop Kitchen & Geysers',
+    ctaCategory: 'kitchen-appliances',
+    highlightValue: '$25 BACK',
+    highlightLabel: 'On UPI Checkout',
+    gradient: 'linear-gradient(120deg, #131921 0%, #0f766e 55%, #1e293b 100%)',
+  },
+  {
+    id: 'laptop-fest',
+    badge: 'PRO WORKSTATION FEST',
+    title: 'MacBook Pro M4, Dell XPS & ThinkPad — Best Price Guarantee',
+    subtitle: 'Compare specs side by side, enjoy 1-year brand warranty, and pay seamlessly via Instant UPI.',
+    ctaLabel: 'Shop Laptops',
+    ctaCategory: 'laptops',
+    highlightValue: '130+',
+    highlightLabel: 'Live Models',
+    gradient: 'linear-gradient(120deg, #131921 0%, #4338ca 55%, #1e293b 100%)',
+  },
+];
 
 interface CategoryNode {
   id: string;
@@ -41,8 +88,17 @@ export function StorefrontPage({
   const [minRamGb, setMinRamGb] = useState('');
   const [minStorageGb, setMinStorageGb] = useState('');
   const [only5g, setOnly5g] = useState(false);
+  const [bannerIndex, setBannerIndex] = useState(0);
 
   const { addToCart } = useCart();
+
+  // Rotate promotional banners automatically every 5 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setBannerIndex((prev) => (prev + 1) % PROMO_BANNERS.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
 
   // Load hierarchical Electronics categories on initial mount
   useEffect(() => {
@@ -120,58 +176,102 @@ export function StorefrontPage({
     'Philips', 'AO Smith', 'Crompton', 'Logitech', 'Anker',
   ];
 
+  const activeBanner = PROMO_BANNERS[bannerIndex];
+
   return (
     <div className="amz-page">
-      {/* Sleek E-Commerce Hero Banner (shown on All Electronics home view) */}
+      {/* 5-Second Auto-Rotating Promotional Deal Carousel */}
       {!selectedCategory && !searchQuery && (
-        <motion.section
+        <section
           className="amz-hero-banner"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
+          style={{ background: activeBanner.gradient, transition: 'background 0.6s ease' }}
         >
           <div className="amz-hero-inner">
-            <div>
-              <span className="amz-hero-kicker">MEGA ELECTRONICS &amp; APPLIANCE SALE</span>
-              <h1>Upgrade Your Tech &amp; Smart Home</h1>
-              <p>
-                Shop flagship MacBooks, iPhone 16 Pro, Galaxy S24 Ultra, 4K OLED TVs,
-                Refrigerators, Washing Machines, Mixers &amp; Geysers — with Instant UPI Cashback.
-              </p>
-              <div className="amz-hero-pills">
-                {[
-                  { label: 'Shop Laptops', slug: 'laptops' },
-                  { label: 'Shop 4K OLED TVs', slug: 'televisions' },
-                  { label: 'Shop iPhones', slug: 'ios-phones' },
-                  { label: 'Shop Home Appliances', slug: 'home-appliances' },
-                ].map((cta) => (
+            <button
+              type="button"
+              className="amz-carousel-arrow"
+              aria-label="Previous offer"
+              onClick={() =>
+                setBannerIndex((prev) => (prev - 1 + PROMO_BANNERS.length) % PROMO_BANNERS.length)
+              }
+            >
+              <ChevronLeft size={22} />
+            </button>
+
+            <div className="amz-carousel-content">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeBanner.id}
+                  initial={{ opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -24 }}
+                  transition={{ duration: 0.35 }}
+                  className="amz-carousel-slide"
+                >
+                  <div>
+                    <span className="amz-hero-kicker">{activeBanner.badge}</span>
+                    <h1>{activeBanner.title}</h1>
+                    <p>{activeBanner.subtitle}</p>
+                    <div className="amz-hero-pills">
+                      <button
+                        type="button"
+                        className="amz-hero-cta amz-hero-cta-primary"
+                        onClick={() => onSelectCategory(activeBanner.ctaCategory)}
+                      >
+                        {activeBanner.ctaLabel}
+                      </button>
+                      <button
+                        type="button"
+                        className="amz-hero-cta"
+                        onClick={() => onSelectCategory('televisions')}
+                      >
+                        4K OLED TVs
+                      </button>
+                      <button
+                        type="button"
+                        className="amz-hero-cta"
+                        onClick={() => onSelectCategory('refrigerators')}
+                      >
+                        Fridges &amp; Washers
+                      </button>
+                    </div>
+                  </div>
+                  <div className="amz-hero-highlights">
+                    <div className="amz-highlight-card">
+                      <strong>{activeBanner.highlightValue}</strong>
+                      <span>{activeBanner.highlightLabel}</span>
+                    </div>
+                    <div className="amz-highlight-card">
+                      <strong>10</strong>
+                      <span>Electronics Categories</span>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+
+              <div className="amz-carousel-dots">
+                {PROMO_BANNERS.map((b, idx) => (
                   <button
-                    key={cta.slug}
+                    key={b.id}
                     type="button"
-                    className="amz-hero-cta"
-                    onClick={() => onSelectCategory(cta.slug)}
-                  >
-                    {cta.label}
-                  </button>
+                    aria-label={`Slide ${idx + 1}`}
+                    className={`amz-carousel-dot ${idx === bannerIndex ? 'active' : ''}`}
+                    onClick={() => setBannerIndex(idx)}
+                  />
                 ))}
               </div>
             </div>
-            <div className="amz-hero-highlights">
-              <div className="amz-highlight-card">
-                <strong>130+</strong>
-                <span>Verified Live Models</span>
-              </div>
-              <div className="amz-highlight-card">
-                <strong>10</strong>
-                <span>Electronics Departments</span>
-              </div>
-              <div className="amz-highlight-card">
-                <strong>UPI</strong>
-                <span>Instant $25 Cashback</span>
-              </div>
-            </div>
+
+            <button
+              type="button"
+              className="amz-carousel-arrow"
+              aria-label="Next offer"
+              onClick={() => setBannerIndex((prev) => (prev + 1) % PROMO_BANNERS.length)}
+            >
+              <ChevronRight size={22} />
+            </button>
           </div>
-        </motion.section>
+        </section>
       )}
 
       <div className="amz-results-bar">

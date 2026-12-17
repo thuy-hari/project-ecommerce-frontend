@@ -1,4 +1,4 @@
-# Project eCommerce — React + TypeScript Frontend
+# EKart — React + TypeScript Electronics Storefront
 
 Modern Amazon-inspired Electronics & Home Appliances storefront built with **React 19**, **TypeScript**, **Vite**, **Bootstrap 5**, **Framer Motion**, and **Axios**.
 

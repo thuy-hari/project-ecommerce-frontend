@@ -34,7 +34,7 @@ export function LoginPage() {
   return (
     <div className="auth-wrap">
       <form className="auth-card" onSubmit={handleSubmit}>
-        <h1>{isRegister ? 'Create eCommerce Account' : 'Sign In to eCommerce'}</h1>
+        <h1>{isRegister ? 'Create EKart Account' : 'Sign In to EKart'}</h1>
         {error && <p className="error-msg">{error}</p>}
 
         {isRegister && (

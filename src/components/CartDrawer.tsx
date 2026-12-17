@@ -84,7 +84,7 @@ export function CartDrawer({ open, onClose }: { open: boolean; onClose: () => vo
             {error && <p className="error-msg">{error}</p>}
 
             {items.length === 0 ? (
-              <p className="muted">Your eCommerce Cart is empty.</p>
+              <p className="muted">Your EKart Cart is empty.</p>
             ) : (
               <div className="drawer-items">
                 {items.map((item) => (

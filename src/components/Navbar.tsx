@@ -46,7 +46,7 @@ export function Navbar({
     <header className="amz-header">
       <div className="amz-topbar">
         <Link to="/" className="amz-logo" onClick={() => onCategoryChange('')}>
-          <span className="amz-logo-main">eCommerce</span>
+          <span className="amz-logo-main">EKart</span>
           <span className="amz-logo-sub">.electronics</span>
         </Link>
 
@@ -86,7 +86,7 @@ export function Navbar({
           <input
             type="text"
             className="amz-search-input"
-            placeholder="Search MacBook, iPhone 16, OLED TV, Fridge, Washer, Mixer, Geyser..."
+            placeholder="Search EKart for MacBook, iPhone 16, OLED TV, Fridge, Washer, Mixer..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
           />
