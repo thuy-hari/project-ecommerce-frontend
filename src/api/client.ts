@@ -1,6 +1,8 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios';
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080/api';
+// Default to relative '/api' so Vite proxies requests seamlessly both on localhost
+// and when shared over a public tunnel URL.
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '/api';
 
 let accessToken: string | null = localStorage.getItem('electro_access_token');
 let refreshToken: string | null = localStorage.getItem('electro_refresh_token');
