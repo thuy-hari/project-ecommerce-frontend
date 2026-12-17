@@ -190,10 +190,12 @@ export function StorefrontPage({
       {!selectedCategory && !searchQuery && (
         <section
           className={`amz-hero-banner theme-${activeBanner.theme}`}
-          style={{
-            backgroundImage: `url(${activeBanner.imageUrl}), ${activeBanner.fallbackBg}`,
-          }}
+          style={{ background: activeBanner.fallbackBg }}
         >
+          <div
+            className="amz-hero-desktop-bg"
+            style={{ backgroundImage: `url(${activeBanner.imageUrl})` }}
+          />
           <div className="amz-hero-inner">
             <button
               type="button"

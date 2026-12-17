@@ -137,6 +137,10 @@ html, body { margin: 0; overflow-x: hidden; }
   padding: 0.45rem 1.25rem;
   background: #232f3e;
   overflow-x: auto;
+  scrollbar-width: none;
+}
+.amz-subnav::-webkit-scrollbar {
+  display: none;
 }
 .amz-subnav-btn {
   background: transparent;
@@ -156,15 +160,22 @@ html, body { margin: 0; overflow-x: hidden; }
 
 .amz-hero-banner {
   position: relative;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  overflow: hidden;
   color: #fff;
   padding: 2.25rem 1.5rem;
   min-height: 295px;
   display: flex;
   align-items: center;
   border-bottom: 3px solid #febd69;
+}
+
+.amz-hero-desktop-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
   transition: background-image 0.45s ease;
 }
 
@@ -172,6 +183,7 @@ html, body { margin: 0; overflow-x: hidden; }
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(95deg, rgba(10, 17, 30, 0.88) 0%, rgba(10, 17, 30, 0.56) 48%, rgba(10, 17, 30, 0.08) 100%);
   pointer-events: none;
 }
@@ -184,6 +196,7 @@ html, body { margin: 0; overflow-x: hidden; }
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(270deg, rgba(252, 224, 200, 0.9) 0%, rgba(252, 224, 200, 0.6) 48%, rgba(252, 224, 200, 0.05) 100%);
   pointer-events: none;
 }
@@ -224,7 +237,7 @@ html, body { margin: 0; overflow-x: hidden; }
 
 .amz-hero-inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
@@ -692,13 +705,9 @@ html, body { margin: 0; overflow-x: hidden; }
   .amz-hero-banner {
     padding: 0.9rem 0.75rem;
     min-height: auto;
-    background-image: none !important;
   }
-  .amz-hero-banner.theme-dark {
-    background: linear-gradient(155deg, #0f172a 0%, #1e293b 100%);
-  }
-  .amz-hero-banner.theme-light {
-    background: linear-gradient(155deg, #fce2cc 0%, #f8d0b2 100%);
+  .amz-hero-desktop-bg {
+    display: none;
   }
   .amz-hero-banner::before {
     display: none;
