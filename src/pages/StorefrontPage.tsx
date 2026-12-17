@@ -122,6 +122,58 @@ export function StorefrontPage({
 
   return (
     <div className="amz-page">
+      {/* Sleek E-Commerce Hero Banner (shown on All Electronics home view) */}
+      {!selectedCategory && !searchQuery && (
+        <motion.section
+          className="amz-hero-banner"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+        >
+          <div className="amz-hero-inner">
+            <div>
+              <span className="amz-hero-kicker">MEGA ELECTRONICS &amp; APPLIANCE SALE</span>
+              <h1>Upgrade Your Tech &amp; Smart Home</h1>
+              <p>
+                Shop flagship MacBooks, iPhone 16 Pro, Galaxy S24 Ultra, 4K OLED TVs,
+                Refrigerators, Washing Machines, Mixers &amp; Geysers — with Instant UPI Cashback.
+              </p>
+              <div className="amz-hero-pills">
+                {[
+                  { label: 'Shop Laptops', slug: 'laptops' },
+                  { label: 'Shop 4K OLED TVs', slug: 'televisions' },
+                  { label: 'Shop iPhones', slug: 'ios-phones' },
+                  { label: 'Shop Home Appliances', slug: 'home-appliances' },
+                ].map((cta) => (
+                  <button
+                    key={cta.slug}
+                    type="button"
+                    className="amz-hero-cta"
+                    onClick={() => onSelectCategory(cta.slug)}
+                  >
+                    {cta.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="amz-hero-highlights">
+              <div className="amz-highlight-card">
+                <strong>130+</strong>
+                <span>Verified Live Models</span>
+              </div>
+              <div className="amz-highlight-card">
+                <strong>10</strong>
+                <span>Electronics Departments</span>
+              </div>
+              <div className="amz-highlight-card">
+                <strong>UPI</strong>
+                <span>Instant $25 Cashback</span>
+              </div>
+            </div>
+          </div>
+        </motion.section>
+      )}
+
       <div className="amz-results-bar">
         <span>
           Showing <strong>{products.length}</strong> results
@@ -261,6 +313,10 @@ export function StorefrontPage({
                       <Star size={14} fill="#ffa41c" color="#ffa41c" />
                       <Star size={14} fill="#ffa41c" color="#ffa41c" />
                       <span>In Stock ({product.stockQuantity})</span>
+                    </div>
+                    <div className="amz-prime-row">
+                      <span className="amz-prime-badge">FREE Delivery</span>
+                      <span className="amz-upi-tag">UPI Offer</span>
                     </div>
                     <p className="amz-desc">{product.description}</p>
                     {renderSpecs(product)}
