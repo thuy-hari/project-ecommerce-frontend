@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, SlidersHorizontal, Star } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -89,6 +89,7 @@ export function StorefrontPage({
   const [minStorageGb, setMinStorageGb] = useState('');
   const [only5g, setOnly5g] = useState(false);
   const [bannerIndex, setBannerIndex] = useState(0);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const { addToCart } = useCart();
 
@@ -280,15 +281,24 @@ export function StorefrontPage({
           {selectedCategory ? ` in "${selectedCategory}"` : ' in All Electronics'}
           {searchQuery ? ` for "${searchQuery}"` : ''}
         </span>
-        {(brand || priceRange || minRamGb || minStorageGb || only5g || selectedCategory) && (
-          <button type="button" className="amz-clear-btn" onClick={clearAllFilters}>
-            Clear all filters
+        <div className="d-flex align-items-center gap-2">
+          <button
+            type="button"
+            className="btn btn-sm btn-outline-secondary amz-mobile-filter-toggle"
+            onClick={() => setMobileFiltersOpen((prev) => !prev)}
+          >
+            <SlidersHorizontal size={14} /> {mobileFiltersOpen ? 'Hide Filters' : 'Filters'}
           </button>
-        )}
+          {(brand || priceRange || minRamGb || minStorageGb || only5g || selectedCategory) && (
+            <button type="button" className="amz-clear-btn" onClick={clearAllFilters}>
+              Clear all filters
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="amz-layout">
-        <aside className="amz-sidebar shadow-sm">
+        <aside className={`amz-sidebar shadow-sm ${mobileFiltersOpen ? 'mobile-open' : ''}`}>
           <div className="amz-filter-group">
             <h4>Department</h4>
             <button
