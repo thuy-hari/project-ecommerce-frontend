@@ -1,0 +1,10 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment & Editor
+.env
+.env.local
+.vscode/
+*.log
